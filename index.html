@@ -1,0 +1,231 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>VN JokiPro Elite</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;600;800&family=Orbitron:wght@700&display=swap" rel="stylesheet">
+    <style>
+        body { font-family: 'Plus Jakarta Sans', sans-serif; background-color: #0f172a; color: #f8fafc; overflow-x: hidden; }
+        .page { display: none; }
+        .page.active { display: block; animation: fadeIn 0.4s ease; }
+        @keyframes fadeIn { from { opacity: 0; } to { opacity: 1; } }
+        
+        .glass { background: rgba(255, 255, 255, 0.03); backdrop-filter: blur(15px); border: 1px solid rgba(255, 255, 255, 0.1); }
+        
+        /* Burger Menu Styling */
+        #side-menu { 
+            transition: 0.4s cubic-bezier(0.4, 0, 0.2, 1); 
+            transform: translateX(-100%); 
+            z-index: 100;
+        }
+        #side-menu.open { transform: translateX(0); }
+        .no-scrollbar::-webkit-scrollbar { display: none; }
+    </style>
+</head>
+<body>
+
+    <div id="overlay" class="fixed inset-0 bg-black/60 backdrop-blur-sm z-[90] hidden" onclick="toggleMenu()"></div>
+
+    <div id="side-menu" class="fixed top-0 left-0 h-full w-[80%] max-w-xs bg-[#020617] p-8">
+        <div class="flex items-center space-x-4 mb-10 border-b border-white/10 pb-6">
+            <div class="w-12 h-12 bg-yellow-500 rounded-2xl flex items-center justify-center text-slate-900 font-bold font-['Orbitron'] text-xl">V</div>
+            <div>
+                <h4 class="font-extrabold text-white">VN Elite</h4>
+                <p class="text-[10px] font-bold text-yellow-500 uppercase tracking-widest">Akses Premium</p>
+            </div>
+        </div>
+        <div class="space-y-6">
+            <button onclick="showPage('dashboard-page'); toggleMenu()" class="flex items-center w-full font-bold text-slate-400 hover:text-white transition-all"><i class="fas fa-home mr-4 text-yellow-500"></i> Menu Utama</button>
+            <button onclick="showPage('status-page'); toggleMenu()" class="flex items-center w-full font-bold text-slate-400 hover:text-white transition-all"><i class="fas fa-clock mr-4 text-yellow-500"></i> Status Pesanan</button>
+            <button onclick="hubungiCS(); toggleMenu()" class="flex items-center w-full font-bold text-slate-400 hover:text-white transition-all"><i class="fas fa-headset mr-4 text-yellow-500"></i> Hubungi Admin</button>
+            <hr class="border-white/5">
+            <button onclick="showPage('login-page'); toggleMenu()" class="flex items-center w-full font-bold text-red-400"><i class="fas fa-power-off mr-4"></i> Keluar</button>
+        </div>
+    </div>
+
+    <div id="intro-page" class="page active">
+        <div class="h-screen bg-gradient-to-b from-[#020617] to-[#1e293b] flex flex-col items-center justify-center p-6 text-center">
+            <div class="w-28 h-28 bg-slate-900 border border-yellow-500/30 rounded-[35px] flex items-center justify-center mb-8 shadow-[0_0_30px_rgba(234,179,8,0.2)]">
+                <span class="text-6xl font-extrabold text-yellow-500 font-['Orbitron'] italic">V</span>
+            </div>
+            <h1 class="text-3xl font-black text-white font-['Orbitron'] tracking-tighter">VN<span class="text-yellow-500 italic">.Academy</span></h1>
+            <p class="text-[10px] font-bold text-slate-500 uppercase tracking-[0.4em] mt-3">Solusi Akademik</p>
+            <button onclick="showPage('login-page')" class="mt-24 bg-white text-slate-900 px-14 py-4 rounded-2xl font-black text-xs uppercase tracking-widest shadow-2xl active:scale-95 transition-all">Masuk Sistem</button>
+        </div>
+    </div>
+
+    <div id="login-page" class="page p-8 pt-24 min-h-screen">
+        <h2 class="text-4xl font-black text-white italic font-['Orbitron']">LOGIN<span class="text-yellow-500">.</span></h2>
+        <p class="text-slate-500 text-xs mt-2 mb-12 font-bold uppercase tracking-widest">Akses Keamanan VN.CORE</p>
+        <div class="space-y-4">
+            <div class="glass p-1 rounded-2xl"><input type="text" placeholder="Username" class="w-full bg-transparent p-5 rounded-2xl text-white outline-none text-sm font-medium"></div>
+            <div class="glass p-1 rounded-2xl"><input type="password" placeholder="Password" class="w-full bg-transparent p-5 rounded-2xl text-white outline-none text-sm font-medium"></div>
+            <button onclick="showPage('dashboard-page')" class="w-full bg-yellow-500 text-slate-950 p-5 rounded-2xl font-black uppercase tracking-widest text-xs mt-4 shadow-lg shadow-yellow-500/20 active:scale-95 transition-all">Verifikasi Identitas</button>
+            <div class="flex justify-between px-2 pt-6">
+                <button onclick="showPage('register-page')" class="text-[10px] font-bold text-yellow-500 uppercase tracking-widest">Daftar Akun</button>
+                <button onclick="showPage('forgot-page')" class="text-[10px] font-bold text-slate-500 uppercase tracking-widest">Lupa Key?</button>
+            </div>
+        </div>
+    </div>
+
+    <div id="register-page" class="page p-8 pt-10 min-h-screen">
+        <button onclick="showPage('login-page')" class="mb-10 text-slate-500 text-xs font-bold uppercase"><i class="fas fa-chevron-left mr-2"></i> Kembali</button>
+        <h2 class="text-3xl font-black text-white italic font-['Orbitron'] mb-2 uppercase">Daftar Baru</h2>
+        <p class="text-slate-500 text-xs mb-10 font-bold uppercase tracking-widest">Buat Identitas VN.CORE Anda</p>
+        <div class="space-y-4">
+            <div class="glass p-1 rounded-2xl"><input type="text" placeholder="Nama Lengkap" class="w-full bg-transparent p-5 rounded-2xl text-white outline-none text-sm font-medium"></div>
+            <div class="glass p-1 rounded-2xl"><input type="email" placeholder="Alamat Email" class="w-full bg-transparent p-5 rounded-2xl text-white outline-none text-sm font-medium"></div>
+            <div class="glass p-1 rounded-2xl"><input type="password" placeholder="Buat Password" class="w-full bg-transparent p-5 rounded-2xl text-white outline-none text-sm font-medium"></div>
+            <button onclick="alert('Pendaftaran Berhasil!'); showPage('login-page')" class="w-full bg-white text-slate-950 p-5 rounded-2xl font-black uppercase tracking-widest text-xs mt-4">Selesaikan Pendaftaran</button>
+        </div>
+    </div>
+
+    <div id="forgot-page" class="page p-8 pt-10 min-h-screen">
+        <button onclick="showPage('login-page')" class="mb-10 text-slate-500 text-xs font-bold uppercase"><i class="fas fa-chevron-left mr-2"></i> Kembali</button>
+        <div class="text-center">
+            <div class="w-20 h-20 bg-white/5 text-yellow-500 rounded-full flex items-center justify-center mx-auto mb-6 text-3xl"><i class="fas fa-key"></i></div>
+            <h2 class="text-2xl font-black text-white italic font-['Orbitron'] mb-2 uppercase">Lupa Akses?</h2>
+            <p class="text-slate-500 text-[10px] font-bold tracking-widest mb-10 uppercase">Masukkan email untuk pemulihan</p>
+            <div class="glass p-1 rounded-2xl mb-6"><input type="email" placeholder="Email Terdaftar" class="w-full bg-transparent p-5 rounded-2xl text-white outline-none text-sm font-medium text-center"></div>
+            <button onclick="alert('Link Pemulihan Terkirim!'); showPage('login-page')" class="w-full bg-yellow-500 text-slate-950 p-5 rounded-2xl font-black uppercase tracking-widest text-xs">Kirim Instruksi</button>
+        </div>
+    </div>
+
+    <div id="dashboard-page" class="page min-h-screen">
+        <nav class="flex justify-between items-center p-6 sticky top-0 bg-slate-950/80 backdrop-blur-xl z-50 border-b border-white/5">
+            <button onclick="toggleMenu()" class="text-xl text-white w-10 h-10 flex items-center justify-start"><i class="fas fa-bars-staggered"></i></button>
+            <h1 class="font-black text-xl italic font-['Orbitron'] text-white">VN<span class="text-yellow-500">.</span></h1>
+            <div class="w-10 h-10 bg-yellow-500 rounded-xl flex items-center justify-center text-slate-950 font-black">V</div>
+        </nav>
+
+        <div class="p-6">
+            <div class="bg-gradient-to-br from-slate-800 to-slate-900 p-8 rounded-[35px] text-white border border-white/5 shadow-2xl mb-10">
+                <p class="text-slate-400 text-[10px] font-bold uppercase tracking-[0.2em]">Saldo Aktif</p>
+                <h2 class="text-3xl font-black mt-1 font-['Orbitron'] text-yellow-500">Rp 150.000</h2>
+            </div>
+
+            <h3 class="font-black text-white mb-6 flex items-center text-xs uppercase tracking-[0.2em] italic">
+                <span class="w-3 h-[3px] bg-yellow-500 rounded-full mr-3"></span> Layanan Agency
+            </h3>
+            <div id="service-list" class="grid grid-cols-1 gap-4 mb-10"></div>
+        </div>
+    </div>
+
+    <div id="order-page" class="page p-6 min-h-screen">
+        <button onclick="showPage('dashboard-page')" class="mb-8 text-slate-400 text-xs font-bold uppercase"><i class="fas fa-chevron-left mr-2"></i> Kembali</button>
+        <div class="glass rounded-[45px] p-8">
+            <h3 id="order-item" class="text-xl font-black text-white italic font-['Orbitron'] mb-8 border-b border-white/10 pb-4"></h3>
+            <div class="space-y-6">
+                <div><label class="text-[9px] font-black text-slate-500 uppercase tracking-widest ml-1">Nama Klien</label><input id="client-name" type="text" class="w-full bg-white/5 p-5 rounded-2xl outline-none text-white font-bold text-sm mt-1" placeholder="NAMA ANDA"></div>
+                <div><label class="text-[9px] font-black text-slate-500 uppercase tracking-widest ml-1">Detail Tugas</label><textarea id="request" rows="3" class="w-full bg-white/5 p-5 rounded-2xl outline-none text-white text-sm mt-1" placeholder="CONTOH: MAKALAH EKONOMI 10 HALAMAN"></textarea></div>
+                <div class="grid grid-cols-2 gap-4">
+                    <div><label class="text-[9px] font-black text-slate-500 uppercase tracking-widest ml-1">Deadline</label><input id="deadline" type="date" class="w-full bg-white/5 p-5 rounded-2xl outline-none font-bold text-xs text-white"></div>
+                    <div><label class="text-[9px] font-black text-slate-500 uppercase tracking-widest ml-1">Biaya Layanan</label><div class="bg-yellow-500/10 p-5 rounded-2xl text-yellow-500 font-black text-center text-xs font-['Orbitron']" id="price-display"></div></div>
+                </div>
+                <div class="bg-red-500/5 p-6 rounded-3xl border border-red-500/10"><p class="text-[9px] text-red-400 italic font-bold uppercase leading-relaxed text-center">** VN PROTOCOL ** : RISIKO AKADEMIK DITANGGUNG PENGGUNA. KERAHASIAAN DATA TERJAMIN.</p></div>
+                <button onclick="kirimWA()" class="w-full bg-white text-slate-950 py-6 rounded-2xl font-black shadow-2xl active:scale-95 transition-all flex items-center justify-center space-x-3 uppercase tracking-widest text-xs"><i class="fab fa-whatsapp text-lg"></i><span>Kirim Pesanan</span></button>
+            </div>
+        </div>
+    </div>
+
+    <div id="status-page" class="page p-6 min-h-screen">
+        <button onclick="showPage('dashboard-page')" class="mb-10 text-slate-400 text-xs font-bold uppercase"><i class="fas fa-chevron-left mr-2"></i> Kembali</button>
+        <h2 class="font-['Orbitron'] font-black italic text-xl mb-8 uppercase text-white">Pesanan Aktif</h2>
+        <div id="active-order-list" class="space-y-4">
+            <div class="p-10 text-center text-slate-500 border border-dashed border-white/10 rounded-[35px] text-xs font-bold">Belum ada misi aktif.</div>
+        </div>
+    </div>
+
+    <script>
+        // List 15 Layanan Berbahasa Indonesia
+        const services = [
+            { name: 'Makalah Standar', price: 85000, icon: 'fa-book' },
+            { name: 'Esai Ilmiah', price: 45000, icon: 'fa-pen-nib' },
+            { name: 'PowerPoint (PPT)', price: 50000, icon: 'fa-tv' },
+            { name: 'Analisis Data Excel', price: 130000, icon: 'fa-chart-simple' },
+            { name: 'Review Jurnal', price: 65000, icon: 'fa-file-magnifying-glass' },
+            { name: 'Terjemahan Inggris', price: 35000, icon: 'fa-language' },
+            { name: 'Tugas Coding (Python)', price: 250000, icon: 'fa-code' },
+            { name: 'Proposal Skripsi', price: 300000, icon: 'fa-graduation-cap' },
+            { name: 'Edit Video Tugas', price: 150000, icon: 'fa-video' },
+            { name: 'Desain Grafis/Poster', price: 75000, icon: 'fa-palette' },
+            { name: 'Laporan Praktikum', price: 95000, icon: 'fa-flask' },
+            { name: 'Ringkasan Buku', price: 30000, icon: 'fa-note-sticky' },
+            { name: 'Tugas Matematika', price: 120000, icon: 'fa-calculator' },
+            { name: 'Karya Tulis (KTI)', price: 180000, icon: 'fa-feather' },
+            { name: 'Admin Olah Data', price: 100000, icon: 'fa-database' }
+        ];
+
+        let userOrders = [];
+        let currentOrder = { name: '', price: 0 };
+
+        // FUNGSI BURGER BUTTON
+        function toggleMenu() {
+            const menu = document.getElementById('side-menu');
+            const overlay = document.getElementById('overlay');
+            const isOpen = menu.classList.contains('open');
+
+            if (isOpen) {
+                menu.classList.remove('open');
+                overlay.classList.add('hidden');
+            } else {
+                menu.classList.add('open');
+                overlay.classList.remove('hidden');
+            }
+        }
+
+        function showPage(id) {
+            document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
+            document.getElementById(id).classList.add('active');
+            window.scrollTo(0,0);
+        }
+
+        function renderServices() {
+            const list = document.getElementById('service-list');
+            list.innerHTML = "";
+            services.forEach(s => {
+                list.innerHTML += `
+                <div onclick="selectOrder('${s.name}', ${s.price})" class="glass p-5 rounded-3xl flex justify-between items-center active:scale-95 transition-all">
+                    <div class="flex items-center">
+                        <div class="w-12 h-12 bg-white/5 text-yellow-500 flex items-center justify-center rounded-2xl mr-4"><i class="fas ${s.icon}"></i></div>
+                        <div><h4 class="font-bold text-white text-sm italic">${s.name}</h4><p class="text-[9px] text-slate-500 font-bold uppercase tracking-widest mt-0.5">Mulai Rp ${s.price.toLocaleString()}</p></div>
+                    </div>
+                    <i class="fas fa-plus text-slate-600 text-xs"></i>
+                </div>`;
+            });
+        }
+        renderServices();
+
+        function selectOrder(name, price) {
+            currentOrder = { name, price };
+            document.getElementById('order-item').innerText = name;
+            document.getElementById('price-display').innerText = "Rp " + price.toLocaleString();
+            showPage('order-page');
+        }
+
+        function hubungiCS() { window.open("https://wa.me/6282260123518?text=Halo Admin VN.CORE, saya butuh bantuan.", "_blank"); }
+
+        function kirimWA() {
+            const name = document.getElementById('client-name').value;
+            const req = document.getElementById('request').value;
+            const dead = document.getElementById('deadline').value;
+            if(!name || !req || !dead) { alert("Data belum lengkap bos!"); return; }
+            userOrders.push({ name: currentOrder.name, date: dead, status: 'Diproses' });
+            updateStatusList();
+            window.open(`https://wa.me/6282260123518?text=*VN.CORE ORDER*%0ALayanan: ${currentOrder.name}%0ANama: ${name}%0ADetail: ${req}%0ADeadline: ${dead}`, '_blank');
+            setTimeout(() => { showPage('status-page'); }, 1000);
+        }
+
+        function updateStatusList() {
+            const list = document.getElementById('active-order-list');
+            list.innerHTML = "";
+            userOrders.forEach(o => {
+                list.innerHTML += `<div class="glass p-7 rounded-[35px] border-l-8 border-yellow-500"><h4 class="font-bold italic uppercase text-xs font-['Orbitron'] text-white">${o.name}</h4><p class="text-[8px] font-bold text-slate-500 mt-1 uppercase italic">Target: ${o.date}</p><div class="mt-4 inline-block bg-yellow-500/10 text-yellow-500 text-[8px] font-black px-3 py-1 rounded-full uppercase italic">${o.status}</div></div>`;
+            });
+        }
+    </script>
+</body>
+</html>
